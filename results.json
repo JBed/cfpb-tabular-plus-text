@@ -1,0 +1,216 @@
+{
+  "dataset": {
+    "total_rows": 29826,
+    "train_rows": 22369,
+    "test_rows": 7457,
+    "train_start": "2015-03-19",
+    "train_end": "2016-11-10",
+    "test_start": "2016-11-10",
+    "test_end": "2017-04-22",
+    "train_pos_rate": 0.2622,
+    "test_pos_rate": 0.2603,
+    "n_tabular_features": 156,
+    "n_tfidf_features": 15000,
+    "n_companies_train": 265,
+    "n_issues_train": 35
+  },
+  "metrics": [
+    {
+      "roc_auc": 0.6842054998825019,
+      "pr_auc": 0.4263990362413343,
+      "brier": 0.17719451814857964,
+      "log_loss": 0.5331185876417646,
+      "model": "Tabular Only (LogReg)",
+      "fit_seconds": 0.16
+    },
+    {
+      "roc_auc": 0.6910496241741975,
+      "pr_auc": 0.43974466092944864,
+      "brier": 0.17557134721175507,
+      "log_loss": 0.5289615678775984,
+      "model": "Tabular Only (HistGradientBoosting)",
+      "fit_seconds": 0.32
+    },
+    {
+      "roc_auc": 0.7760895753966075,
+      "pr_auc": 0.5215014179041706,
+      "brier": 0.1585482381217477,
+      "log_loss": 0.4797433472043495,
+      "model": "Text Only (TF-IDF LogReg)",
+      "fit_seconds": 9.56
+    },
+    {
+      "roc_auc": 0.7384709424767404,
+      "pr_auc": 0.4715128369189205,
+      "brier": 0.16821677209574915,
+      "log_loss": 0.5070559651725924,
+      "model": "Tabular + Structured Text (10)",
+      "fit_seconds": 4.03
+    },
+    {
+      "roc_auc": 0.7757323643569416,
+      "pr_auc": 0.5236715256496873,
+      "brier": 0.15889821877732346,
+      "log_loss": 0.4804287173953517,
+      "model": "Tabular + Dense LSA (64-d)",
+      "fit_seconds": 7.09
+    },
+    {
+      "roc_auc": 0.7816931046734357,
+      "pr_auc": 0.5322944138161417,
+      "brier": 0.15715911205796096,
+      "log_loss": 0.4751598181056127,
+      "model": "Tabular + TF-IDF (15k)",
+      "fit_seconds": 29.8
+    }
+  ],
+  "structured_coefficients": [
+    {
+      "feature": "mentions_fee_or_charge",
+      "label": "Mentions fee / interest charge",
+      "coef": 0.4133659418702563,
+      "se": 0.018494245781559823,
+      "z_stat": 22.3510570126852,
+      "train_prevalence": 0.31923644329205597
+    },
+    {
+      "feature": "mentions_dollar_amount",
+      "label": "Mentions dollar amount",
+      "coef": 0.2593608920918679,
+      "se": 0.01845900083495072,
+      "z_stat": 14.050646316716543,
+      "train_prevalence": 0.4695784344405204
+    },
+    {
+      "feature": "mentions_refund_or_credit",
+      "label": "Requests refund / waiver / credit",
+      "coef": 0.17818240377760164,
+      "se": 0.01646706988810932,
+      "z_stat": 10.820528787957905,
+      "train_prevalence": 0.18261880280745674
+    },
+    {
+      "feature": "mentions_legal_or_regulator",
+      "label": "Mentions attorney / CFPB / regulator",
+      "coef": -0.17476431438734455,
+      "se": 0.019433017867221673,
+      "z_stat": -8.993163881258269,
+      "train_prevalence": 0.09262819079976753
+    },
+    {
+      "feature": "mentions_prior_contact",
+      "label": "Describes prior customer-service contact",
+      "coef": 0.15910498737158194,
+      "se": 0.01934647604121011,
+      "z_stat": 8.223977691475746,
+      "train_prevalence": 0.46153158388841703
+    },
+    {
+      "feature": "mentions_documentation",
+      "label": "Cites statements / proof / email",
+      "coef": 0.05845518565647517,
+      "se": 0.018509147388715872,
+      "z_stat": 3.1581781931301958,
+      "train_prevalence": 0.3946980195806697
+    },
+    {
+      "feature": "narrative_log_words",
+      "label": "Narrative length (log words)",
+      "coef": -0.057182659062458674,
+      "se": 0.023027710976553237,
+      "z_stat": -2.483210733393429,
+      "train_prevalence": null
+    },
+    {
+      "feature": "mentions_account_closure",
+      "label": "Mentions account closure / cancel",
+      "coef": 0.04564618010558107,
+      "se": 0.017180792281540295,
+      "z_stat": 2.656814619348206,
+      "train_prevalence": 0.1419822075193348
+    },
+    {
+      "feature": "mentions_bank_error",
+      "label": "Alleges bank / billing error",
+      "coef": 0.042618184009915676,
+      "se": 0.016502090514712485,
+      "z_stat": 2.582593034011013,
+      "train_prevalence": 0.09155527739282042
+    },
+    {
+      "feature": "mentions_unauthorized_or_fraud",
+      "label": "Alleges unauthorized / fraud",
+      "coef": -0.03303298018036643,
+      "se": 0.018935580429886495,
+      "z_stat": -1.7444926128712515,
+      "train_prevalence": 0.24449014260807367
+    }
+  ],
+  "examples": [
+    {
+      "complaint_id": 2227149,
+      "product": "Credit card",
+      "issue": "Closing/Cancelling account",
+      "company": "JPMORGAN CHASE & CO.",
+      "outcome": "Monetary relief",
+      "y": 1,
+      "p_tab": 0.115,
+      "p_txt": 0.819,
+      "p_combined": 0.739,
+      "bucket": "Text caught relief signal",
+      "excerpt": "We had a credit card through Chase ( specifically the Southwest rapid rewards card ) that we paid off the balance and closed the card in XX/XX/XXXX. The card was\u2026"
+    },
+    {
+      "complaint_id": 2250718,
+      "product": "Credit card",
+      "issue": "Credit card protection / Debt protection",
+      "company": "Alliance Data Card Services",
+      "outcome": "Monetary relief",
+      "y": 1,
+      "p_tab": 0.122,
+      "p_txt": 0.823,
+      "p_combined": 0.713,
+      "bucket": "Text caught relief signal",
+      "excerpt": "XX/XX/2016, I used my XXXX card to purchase a dress for {$29.00}. At that time my card had a XXXX balance and my available credit was {$300.00}. About a week\u2026"
+    },
+    {
+      "complaint_id": 2444223,
+      "product": "Credit card",
+      "issue": "Billing disputes",
+      "company": "Continental Finance Company, LLC",
+      "outcome": "Explanation",
+      "y": 0,
+      "p_tab": 0.026,
+      "p_txt": 0.792,
+      "p_combined": 0.204,
+      "bucket": "Tabular tempered false positive",
+      "excerpt": "Continental Finance issued me a XXXX card that was initially for {$300.00}. I understood that there was an initial processing fee and what my balance would be upon\u2026"
+    },
+    {
+      "complaint_id": 2424330,
+      "product": "Credit card",
+      "issue": "Billing disputes",
+      "company": "Alliance Data Card Services",
+      "outcome": "Explanation",
+      "y": 0,
+      "p_tab": 0.205,
+      "p_txt": 0.94,
+      "p_combined": 0.886,
+      "bucket": "Tabular tempered false positive",
+      "excerpt": "Victoria 's Secret - Comenity Bank My account is showing a balance which consists of numerous late fees ; however, I paid the balance of {$110.00} in XXXX. In\u2026"
+    },
+    {
+      "complaint_id": 2292568,
+      "product": "Credit card",
+      "issue": "Late fee",
+      "company": "CITIBANK, N.A.",
+      "outcome": "Monetary relief",
+      "y": 1,
+      "p_tab": 0.763,
+      "p_txt": 0.141,
+      "p_combined": 0.264,
+      "bucket": "Tabular prior caught relief",
+      "excerpt": "Regarding complaint case # XXXX, I want to add that as part of resolution I want my credit reports at XXXX, XXXX, and XXXX to reflect the fact I did not pay Citi\u2026"
+    }
+  ]
+}

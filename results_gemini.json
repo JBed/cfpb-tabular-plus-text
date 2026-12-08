@@ -1,0 +1,424 @@
+{
+  "dataset": {
+    "total_rows": 1500,
+    "train_rows": 1000,
+    "test_rows": 500,
+    "train_start": "2017-03-20",
+    "train_end": "2017-04-11",
+    "test_start": "2017-04-11",
+    "test_end": "2017-04-22",
+    "train_pos_rate": 0.239,
+    "test_pos_rate": 0.264,
+    "n_tabular_features": 82,
+    "n_tfidf_features": 8000,
+    "n_companies_train": 83,
+    "n_issues_train": 35,
+    "char_cap": 2000,
+    "n_truncated_narratives": 251
+  },
+  "gemini_telemetry": {
+    "generation_model": "gemini-3.1-flash-lite",
+    "batch_size_generation": 25,
+    "pass1_zeroshot": {
+      "prompt_tokens": 478358,
+      "output_tokens": 106775,
+      "total_tokens": 585133,
+      "api_calls": 60,
+      "wall_seconds": 311.82
+    },
+    "pass2_structured_features": {
+      "prompt_tokens": 383422,
+      "output_tokens": 228930,
+      "total_tokens": 612352,
+      "api_calls": 60,
+      "wall_seconds": 314.72
+    },
+    "zeroshot_diagnostics": {
+      "train_base_rate": 0.239,
+      "test_base_rate": 0.264,
+      "zeroshot_hard_positive_count_all": 693,
+      "zeroshot_hard_positive_rate_all": 0.462,
+      "zeroshot_hard_positive_rate_test": 0.45,
+      "zeroshot_raw_mean_prob_test": 0.5718,
+      "zeroshot_hard_accuracy_test": 0.646,
+      "explanation_total_all": 807,
+      "explanation_with_prob_over_50_all": 294,
+      "explanation_with_prob_over_50_rate_all": 0.3643,
+      "selected_C_tab_gemini": 0.03
+    }
+  },
+  "metrics": [
+    {
+      "roc_auc": 0.6475,
+      "roc_auc_ci95": [
+        0.5992,
+        0.7034
+      ],
+      "pr_auc": 0.3858,
+      "brier": 0.1854,
+      "brier_ci95": [
+        0.1663,
+        0.2061
+      ],
+      "log_loss": 0.5618,
+      "model": "Tabular Only (LogReg)",
+      "family": "Classical"
+    },
+    {
+      "roc_auc": 0.6621,
+      "roc_auc_ci95": [
+        0.6123,
+        0.7167
+      ],
+      "pr_auc": 0.4319,
+      "brier": 0.1896,
+      "brier_ci95": [
+        0.1648,
+        0.2141
+      ],
+      "log_loss": 0.591,
+      "model": "Tabular Only (HistGradientBoosting)",
+      "family": "Classical"
+    },
+    {
+      "roc_auc": 0.6575,
+      "roc_auc_ci95": [
+        0.6053,
+        0.7042
+      ],
+      "pr_auc": 0.3567,
+      "brier": 0.354,
+      "brier_ci95": [
+        0.312,
+        0.4
+      ],
+      "log_loss": 4.8907,
+      "model": "Zero-Shot Gemini (Hard Verdict)",
+      "family": "Zero-Shot LLM"
+    },
+    {
+      "roc_auc": 0.5774,
+      "roc_auc_ci95": [
+        0.5289,
+        0.6283
+      ],
+      "pr_auc": 0.293,
+      "brier": 0.3269,
+      "brier_ci95": [
+        0.3026,
+        0.3504
+      ],
+      "log_loss": 0.8961,
+      "model": "Zero-Shot Gemini (Raw Prob)",
+      "family": "Zero-Shot LLM"
+    },
+    {
+      "roc_auc": 0.6706,
+      "roc_auc_ci95": [
+        0.6159,
+        0.7201
+      ],
+      "pr_auc": 0.3813,
+      "brier": 0.1797,
+      "brier_ci95": [
+        0.1614,
+        0.2002
+      ],
+      "log_loss": 0.5399,
+      "model": "Zero-Shot Gemini (Calibrated)",
+      "family": "Zero-Shot LLM"
+    },
+    {
+      "roc_auc": 0.7453,
+      "roc_auc_ci95": [
+        0.6969,
+        0.7937
+      ],
+      "pr_auc": 0.4668,
+      "brier": 0.1691,
+      "brier_ci95": [
+        0.1506,
+        0.188
+      ],
+      "log_loss": 0.5086,
+      "model": "Gemini Structured Only (10)",
+      "family": "LLM Features"
+    },
+    {
+      "roc_auc": 0.732,
+      "roc_auc_ci95": [
+        0.6878,
+        0.782
+      ],
+      "pr_auc": 0.4959,
+      "brier": 0.17,
+      "brier_ci95": [
+        0.1506,
+        0.1896
+      ],
+      "log_loss": 0.5188,
+      "model": "Tabular + Regex Structured (10)",
+      "family": "Classical"
+    },
+    {
+      "roc_auc": 0.6946,
+      "roc_auc_ci95": [
+        0.6474,
+        0.7447
+      ],
+      "pr_auc": 0.4381,
+      "brier": 0.1783,
+      "brier_ci95": [
+        0.1592,
+        0.1987
+      ],
+      "log_loss": 0.5475,
+      "model": "Tabular + TF-IDF (8k)",
+      "family": "Classical"
+    },
+    {
+      "roc_auc": 0.7534,
+      "roc_auc_ci95": [
+        0.7067,
+        0.8
+      ],
+      "pr_auc": 0.4777,
+      "brier": 0.1674,
+      "brier_ci95": [
+        0.1494,
+        0.187
+      ],
+      "log_loss": 0.5059,
+      "model": "Tabular + Gemini Structured (10)",
+      "family": "Tabular + LLM"
+    },
+    {
+      "roc_auc": 0.7552,
+      "roc_auc_ci95": [
+        0.7138,
+        0.8002
+      ],
+      "pr_auc": 0.506,
+      "brier": 0.1687,
+      "brier_ci95": [
+        0.1494,
+        0.1878
+      ],
+      "log_loss": 0.5078,
+      "model": "Tabular + Dense LSA (64-d)",
+      "family": "Classical"
+    },
+    {
+      "roc_auc": 0.7541,
+      "roc_auc_ci95": [
+        0.7074,
+        0.7972
+      ],
+      "pr_auc": 0.5046,
+      "brier": 0.1651,
+      "brier_ci95": [
+        0.1462,
+        0.1853
+      ],
+      "log_loss": 0.5007,
+      "model": "Tabular + Gemini Struct + Zero-Shot",
+      "family": "Tabular + LLM"
+    },
+    {
+      "roc_auc": 0.7583,
+      "roc_auc_ci95": [
+        0.7123,
+        0.804
+      ],
+      "pr_auc": 0.4965,
+      "brier": 0.165,
+      "brier_ci95": [
+        0.146,
+        0.1848
+      ],
+      "log_loss": 0.5039,
+      "model": "Tabular + Gemini Struct + TF-IDF",
+      "family": "Tabular + All"
+    }
+  ],
+  "gemini_coefficients": [
+    {
+      "feature": "requests_refund_or_waiver",
+      "label": "Requests refund / fee waiver",
+      "coef": 0.3008,
+      "se": 0.0835,
+      "z_stat": 3.6,
+      "train_prevalence_or_mean": 0.507
+    },
+    {
+      "feature": "disputes_specific_fee_or_interest",
+      "label": "Disputes specific fee / interest",
+      "coef": 0.2846,
+      "se": 0.0773,
+      "z_stat": 3.68,
+      "train_prevalence_or_mean": 0.406
+    },
+    {
+      "feature": "describes_prior_failed_contact",
+      "label": "Describes prior failed contact",
+      "coef": 0.2067,
+      "se": 0.0804,
+      "z_stat": 2.57,
+      "train_prevalence_or_mean": 0.642
+    },
+    {
+      "feature": "alleges_institution_error",
+      "label": "Alleges institution error",
+      "coef": 0.1765,
+      "se": 0.0805,
+      "z_stat": 2.19,
+      "train_prevalence_or_mean": 0.636
+    },
+    {
+      "feature": "cites_specific_dollar_loss",
+      "label": "Cites specific dollar loss",
+      "coef": 0.1668,
+      "se": 0.0781,
+      "z_stat": 2.14,
+      "train_prevalence_or_mean": 0.477
+    },
+    {
+      "feature": "mentions_legal_or_regulatory_action",
+      "label": "Mentions legal / regulatory action",
+      "coef": -0.1338,
+      "se": 0.0781,
+      "z_stat": -1.71,
+      "train_prevalence_or_mean": 0.139
+    },
+    {
+      "feature": "escalation_severity",
+      "label": "Escalation severity (1-5)",
+      "coef": -0.0555,
+      "se": 0.0912,
+      "z_stat": -0.61,
+      "train_prevalence_or_mean": 3.264
+    },
+    {
+      "feature": "admits_own_mistake_or_policy_terms",
+      "label": "Admits own mistake / policy terms",
+      "coef": 0.0338,
+      "se": 0.0716,
+      "z_stat": 0.47,
+      "train_prevalence_or_mean": 0.068
+    },
+    {
+      "feature": "alleges_unauthorized_or_fraud",
+      "label": "Alleges unauthorized / fraud",
+      "coef": -0.006,
+      "se": 0.0814,
+      "z_stat": -0.07,
+      "train_prevalence_or_mean": 0.265
+    },
+    {
+      "feature": "cites_supporting_evidence",
+      "label": "Cites supporting evidence",
+      "coef": 0.0009,
+      "se": 0.073,
+      "z_stat": 0.01,
+      "train_prevalence_or_mean": 0.209
+    }
+  ],
+  "examples": [
+    {
+      "complaint_id": 2444367,
+      "product": "Credit card",
+      "issue": "Transaction issue",
+      "company": "Army and Air Force Exchange Service",
+      "outcome": "Explanation",
+      "y": 0,
+      "p_tab": 0.003,
+      "p_zs_raw": 0.85,
+      "p_tab_gem": 0.028,
+      "p_tab_gem_tfidf": 0.007,
+      "zs_verdict": "Monetary Relief",
+      "zs_reasoning": "The consumer is seeking credit for a payment that was not applied, which is a clear error that the bank will likely correct.",
+      "bucket": "Zero-Shot predicted relief; Tabular + Gemini tempered",
+      "excerpt": "XXXX XXXX , 2016, XXXX XXXX credit card deducted XXXX allotments from my military retiree pay. XXXX in the amount of {$74.00} and XXXX in the amount of {$67.00}. AAFES\u2026"
+    },
+    {
+      "complaint_id": 2441297,
+      "product": "Bank account or service",
+      "issue": "Deposits and withdrawals",
+      "company": "BBVA COMPASS FINANCIAL CORPORATION",
+      "outcome": "Explanation",
+      "y": 0,
+      "p_tab": 0.183,
+      "p_zs_raw": 0.85,
+      "p_tab_gem": 0.073,
+      "p_tab_gem_tfidf": 0.055,
+      "zs_verdict": "Monetary Relief",
+      "zs_reasoning": "The consumer reports unauthorized transactions; the bank will likely investigate and issue a credit if fraud is confirmed.",
+      "bucket": "Zero-Shot predicted relief; Tabular + Gemini tempered",
+      "excerpt": "Money was taken out without my authorization in the amount of XXXX dollars a transcation transcation of XXXX in XXXX Delaware and one for XXXX in Wisconsin"
+    },
+    {
+      "complaint_id": 2432795,
+      "product": "Credit card",
+      "issue": "Other",
+      "company": "CITIBANK, N.A.",
+      "outcome": "Monetary relief",
+      "y": 1,
+      "p_tab": 0.227,
+      "p_zs_raw": 0.95,
+      "p_tab_gem": 0.473,
+      "p_tab_gem_tfidf": 0.508,
+      "zs_verdict": "Monetary Relief",
+      "zs_reasoning": "The bank already agreed to waive the fees, so the complaint is likely resolved with monetary relief.",
+      "bucket": "Tabular missed; Gemini semantic flags rescued",
+      "excerpt": "I was stupid enough to charge some items at MACY 'S on my Macy 's credit card over XXXX. I was unable to log into my account online to make the payment because Macy 's\u2026"
+    },
+    {
+      "complaint_id": 2434678,
+      "product": "Bank account or service",
+      "issue": "Account opening, closing, or management",
+      "company": "U.S. BANCORP",
+      "outcome": "Monetary relief",
+      "y": 1,
+      "p_tab": 0.244,
+      "p_zs_raw": 0.7,
+      "p_tab_gem": 0.472,
+      "p_tab_gem_tfidf": 0.453,
+      "zs_verdict": "Monetary Relief",
+      "zs_reasoning": "The consumer is seeking a promised account opening bonus, which banks often pay out if the consumer proves eligibility.",
+      "bucket": "Tabular missed; Gemini semantic flags rescued",
+      "excerpt": "I opened an account with US Bank in XX/XX/2016, because I was searching for a bank with good online presence, and because I had received a solicitation to open the\u2026"
+    },
+    {
+      "complaint_id": 2440721,
+      "product": "Bank account or service",
+      "issue": "Problems caused by my funds being low",
+      "company": "TD BANK US HOLDING COMPANY",
+      "outcome": "Monetary relief",
+      "y": 1,
+      "p_tab": 0.504,
+      "p_zs_raw": 0.2,
+      "p_tab_gem": 0.59,
+      "p_tab_gem_tfidf": 0.705,
+      "zs_verdict": "Explanation",
+      "zs_reasoning": "Banks often refuse to waive fees for transactions they deem valid or outside their liability, providing an explanation instead.",
+      "bucket": "Zero-Shot predicted Explanation; joint model caught relief",
+      "excerpt": "On XXXX XXXX TD Bank charged me XXXX bounced check charges for transactions that were made fraudently to my checking totaling {$170.00}. TD was aware of the situation\u2026"
+    },
+    {
+      "complaint_id": 2430702,
+      "product": "Credit card",
+      "issue": "Late fee",
+      "company": "CITIBANK, N.A.",
+      "outcome": "Monetary relief",
+      "y": 1,
+      "p_tab": 0.377,
+      "p_zs_raw": 0.35,
+      "p_tab_gem": 0.503,
+      "p_tab_gem_tfidf": 0.598,
+      "zs_verdict": "Explanation",
+      "zs_reasoning": "The bank likely maintained that the fee was valid based on the account's paperless settings, providing an explanation instead of a refund.",
+      "bucket": "Zero-Shot predicted Explanation; joint model caught relief",
+      "excerpt": "Did not receive XXXX paper statement in mail. Confirmed US Mail option is checked. Called cust serv. CSR said that paperless option must be checked. Not true, I 've\u2026"
+    }
+  ]
+}
