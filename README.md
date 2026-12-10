@@ -23,7 +23,7 @@ Chronological holdout benchmark predicting whether a Credit Card or Bank Account
 | **Tabular + Gen Struct + TF-IDF** *(Part 1)* | `1,000` | `0.758 (0.712–0.804)` | `0.496` | `0.165` | `0.046` | API |
 | **Decision Zero-Shot (`noul` raw)** *(Part 2)* | `0` | `0.771 (0.727–0.814)` | `0.463` | `0.177` | `0.095` | `332 ms` API |
 | **Tabular + Decision All + TF-IDF** *(Part 2)* | `1,000` | `0.781 (0.737–0.823)` | `0.532` | `0.159` | `0.043` | `332 ms` API |
-| **ModernBERT-22k (Key-Value, Raw)** *(Part 3, 500 slice)* | `20,000 / 2,369` | **`0.801 (0.764–0.839)`** | **`0.547`** | **`0.155`** | `0.060` | **`14.9 ms` L4** |
+| **ModernBERT-22k (Key-Value, Raw)** *(Part 3, 500 slice)* | `20,000 / 2,369` | **`0.801 (0.764–0.839)`** | **`0.546`** | **`0.155`** | `0.060` | **`14.9 ms` L4** |
 | **Tabular + TF-IDF (15k)** *(Part 1, 7,457 test)* | `22,369` | `0.782` | `0.532` | `0.157` | `—` | `<1 ms` CPU |
 | **ModernBERT-22k (Key-Value, Platt)** *(Part 3, 7,457 test)* | `20,000 / 2,369` | **`0.790 (0.779–0.800)`** | **`0.542`** | **`0.155`** | **`0.026`** | **`15.0 ms` L4** |
 
