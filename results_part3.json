@@ -1,0 +1,1341 @@
+{
+  "hardware": {
+    "gpu": "NVIDIA L4",
+    "vram_gb": 22.03,
+    "bf16": true
+  },
+  "splits": {
+    "slice_1500": {
+      "fit": 800,
+      "val": 200,
+      "test": 500,
+      "test_pos_rate": 0.264
+    },
+    "full_29826": {
+      "fit": 20000,
+      "val": 2369,
+      "test": 7457,
+      "test_pos_rate": 0.2603
+    }
+  },
+  "runs": {
+    "modernbert_1k_narrative_only": {
+      "model_id": "answerdotai/ModernBERT-base",
+      "serialization": "narrative_only",
+      "train_seconds": 143.83,
+      "peak_vram_gb": 9.44,
+      "trainable_params": 149606402,
+      "total_params": 149606402,
+      "temperature_T": 1.0852,
+      "platt_coef": 0.7754,
+      "platt_intercept": -0.239,
+      "epoch_history": [
+        {
+          "epoch": 1,
+          "train_loss": 0.547218,
+          "val_loss": 0.578204
+        },
+        {
+          "epoch": 2,
+          "train_loss": 0.467223,
+          "val_loss": 0.532841
+        },
+        {
+          "epoch": 3,
+          "train_loss": 0.417032,
+          "val_loss": 0.578335
+        },
+        {
+          "epoch": 4,
+          "train_loss": 0.27408,
+          "val_loss": 0.627882
+        }
+      ],
+      "val_raw_metrics": {
+        "roc_auc": 0.6941,
+        "roc_auc_ci95": [
+          0.6106,
+          0.7755
+        ],
+        "pr_auc": 0.4316,
+        "brier": 0.1779,
+        "brier_ci95": [
+          0.1489,
+          0.2086
+        ],
+        "log_loss": 0.5328,
+        "ece": 0.0749,
+        "reliability": 0.0087,
+        "resolution": 0.0234,
+        "uncertainty": 0.1924
+      },
+      "val_temp_metrics": {
+        "roc_auc": 0.6941,
+        "roc_auc_ci95": [
+          0.6106,
+          0.7755
+        ],
+        "pr_auc": 0.4316,
+        "brier": 0.1777,
+        "brier_ci95": [
+          0.1504,
+          0.2071
+        ],
+        "log_loss": 0.532,
+        "ece": 0.0791,
+        "reliability": 0.0086,
+        "resolution": 0.0234,
+        "uncertainty": 0.1924
+      },
+      "test_summary": {
+        "n_rows": 500,
+        "eval_seconds": 7.174,
+        "ms_per_row": 14.348,
+        "raw_metrics": {
+          "roc_auc": 0.7219,
+          "roc_auc_ci95": [
+            0.6746,
+            0.7679
+          ],
+          "pr_auc": 0.5003,
+          "brier": 0.1698,
+          "brier_ci95": [
+            0.1524,
+            0.1878
+          ],
+          "log_loss": 0.5103,
+          "ece": 0.0443,
+          "reliability": 0.003,
+          "resolution": 0.0245,
+          "uncertainty": 0.1943
+        },
+        "temp_scaled_metrics": {
+          "roc_auc": 0.7219,
+          "roc_auc_ci95": [
+            0.6746,
+            0.7679
+          ],
+          "pr_auc": 0.5003,
+          "brier": 0.1698,
+          "brier_ci95": [
+            0.1533,
+            0.1868
+          ],
+          "log_loss": 0.5112,
+          "ece": 0.0405,
+          "reliability": 0.0029,
+          "resolution": 0.0245,
+          "uncertainty": 0.1943
+        },
+        "platt_scaled_metrics": {
+          "roc_auc": 0.7219,
+          "roc_auc_ci95": [
+            0.6746,
+            0.7679
+          ],
+          "pr_auc": 0.5003,
+          "brier": 0.1709,
+          "brier_ci95": [
+            0.1536,
+            0.1892
+          ],
+          "log_loss": 0.5147,
+          "ece": 0.0464,
+          "reliability": 0.0037,
+          "resolution": 0.0245,
+          "uncertainty": 0.1943
+        }
+      },
+      "extra_evals_summary": {}
+    },
+    "modernbert_1k_key_value": {
+      "model_id": "answerdotai/ModernBERT-base",
+      "serialization": "key_value",
+      "train_seconds": 155.18,
+      "peak_vram_gb": 9.44,
+      "trainable_params": 149606402,
+      "total_params": 149606402,
+      "temperature_T": 1.3133,
+      "platt_coef": 0.585,
+      "platt_intercept": -0.3238,
+      "epoch_history": [
+        {
+          "epoch": 1,
+          "train_loss": 0.548563,
+          "val_loss": 0.584978
+        },
+        {
+          "epoch": 2,
+          "train_loss": 0.477128,
+          "val_loss": 0.557641
+        },
+        {
+          "epoch": 3,
+          "train_loss": 0.4131,
+          "val_loss": 0.567226
+        },
+        {
+          "epoch": 4,
+          "train_loss": 0.254585,
+          "val_loss": 0.708442
+        }
+      ],
+      "val_raw_metrics": {
+        "roc_auc": 0.6617,
+        "roc_auc_ci95": [
+          0.5748,
+          0.7441
+        ],
+        "pr_auc": 0.3729,
+        "brier": 0.1877,
+        "brier_ci95": [
+          0.1559,
+          0.2226
+        ],
+        "log_loss": 0.5577,
+        "ece": 0.0887,
+        "reliability": 0.0097,
+        "resolution": 0.0184,
+        "uncertainty": 0.1924
+      },
+      "val_temp_metrics": {
+        "roc_auc": 0.6617,
+        "roc_auc_ci95": [
+          0.5748,
+          0.7441
+        ],
+        "pr_auc": 0.3729,
+        "brier": 0.1847,
+        "brier_ci95": [
+          0.1578,
+          0.214
+        ],
+        "log_loss": 0.5483,
+        "ece": 0.0793,
+        "reliability": 0.0077,
+        "resolution": 0.0184,
+        "uncertainty": 0.1924
+      },
+      "test_summary": {
+        "n_rows": 500,
+        "eval_seconds": 7.293,
+        "ms_per_row": 14.587,
+        "raw_metrics": {
+          "roc_auc": 0.721,
+          "roc_auc_ci95": [
+            0.6745,
+            0.7663
+          ],
+          "pr_auc": 0.5026,
+          "brier": 0.1714,
+          "brier_ci95": [
+            0.1518,
+            0.1916
+          ],
+          "log_loss": 0.5152,
+          "ece": 0.0575,
+          "reliability": 0.0081,
+          "resolution": 0.0276,
+          "uncertainty": 0.1943
+        },
+        "temp_scaled_metrics": {
+          "roc_auc": 0.721,
+          "roc_auc_ci95": [
+            0.6745,
+            0.7663
+          ],
+          "pr_auc": 0.5026,
+          "brier": 0.1704,
+          "brier_ci95": [
+            0.1548,
+            0.1872
+          ],
+          "log_loss": 0.5137,
+          "ece": 0.069,
+          "reliability": 0.0065,
+          "resolution": 0.0276,
+          "uncertainty": 0.1943
+        },
+        "platt_scaled_metrics": {
+          "roc_auc": 0.721,
+          "roc_auc_ci95": [
+            0.6745,
+            0.7663
+          ],
+          "pr_auc": 0.5026,
+          "brier": 0.1724,
+          "brier_ci95": [
+            0.1548,
+            0.1903
+          ],
+          "log_loss": 0.5195,
+          "ece": 0.0809,
+          "reliability": 0.0081,
+          "resolution": 0.0276,
+          "uncertainty": 0.1943
+        }
+      },
+      "extra_evals_summary": {}
+    },
+    "modernbert_1k_natural_lang": {
+      "model_id": "answerdotai/ModernBERT-base",
+      "serialization": "natural_language",
+      "train_seconds": 152.34,
+      "peak_vram_gb": 9.44,
+      "trainable_params": 149606402,
+      "total_params": 149606402,
+      "temperature_T": 1.2246,
+      "platt_coef": 0.6521,
+      "platt_intercept": -0.3052,
+      "epoch_history": [
+        {
+          "epoch": 1,
+          "train_loss": 0.547106,
+          "val_loss": 0.593959
+        },
+        {
+          "epoch": 2,
+          "train_loss": 0.467772,
+          "val_loss": 0.542927
+        },
+        {
+          "epoch": 3,
+          "train_loss": 0.387005,
+          "val_loss": 0.634721
+        },
+        {
+          "epoch": 4,
+          "train_loss": 0.259439,
+          "val_loss": 0.63698
+        }
+      ],
+      "val_raw_metrics": {
+        "roc_auc": 0.6841,
+        "roc_auc_ci95": [
+          0.6001,
+          0.7637
+        ],
+        "pr_auc": 0.4094,
+        "brier": 0.1823,
+        "brier_ci95": [
+          0.1526,
+          0.2158
+        ],
+        "log_loss": 0.5429,
+        "ece": 0.0638,
+        "reliability": 0.0078,
+        "resolution": 0.0194,
+        "uncertainty": 0.1924
+      },
+      "val_temp_metrics": {
+        "roc_auc": 0.6841,
+        "roc_auc_ci95": [
+          0.6001,
+          0.7637
+        ],
+        "pr_auc": 0.4094,
+        "brier": 0.1807,
+        "brier_ci95": [
+          0.1545,
+          0.2104
+        ],
+        "log_loss": 0.5379,
+        "ece": 0.0649,
+        "reliability": 0.0068,
+        "resolution": 0.0194,
+        "uncertainty": 0.1924
+      },
+      "test_summary": {
+        "n_rows": 500,
+        "eval_seconds": 7.245,
+        "ms_per_row": 14.49,
+        "raw_metrics": {
+          "roc_auc": 0.736,
+          "roc_auc_ci95": [
+            0.6899,
+            0.7814
+          ],
+          "pr_auc": 0.5219,
+          "brier": 0.1678,
+          "brier_ci95": [
+            0.1489,
+            0.1866
+          ],
+          "log_loss": 0.504,
+          "ece": 0.0494,
+          "reliability": 0.0046,
+          "resolution": 0.0279,
+          "uncertainty": 0.1943
+        },
+        "temp_scaled_metrics": {
+          "roc_auc": 0.736,
+          "roc_auc_ci95": [
+            0.6899,
+            0.7814
+          ],
+          "pr_auc": 0.5219,
+          "brier": 0.167,
+          "brier_ci95": [
+            0.1507,
+            0.1833
+          ],
+          "log_loss": 0.5028,
+          "ece": 0.0466,
+          "reliability": 0.0034,
+          "resolution": 0.0279,
+          "uncertainty": 0.1943
+        },
+        "platt_scaled_metrics": {
+          "roc_auc": 0.736,
+          "roc_auc_ci95": [
+            0.6899,
+            0.7814
+          ],
+          "pr_auc": 0.5219,
+          "brier": 0.1691,
+          "brier_ci95": [
+            0.1512,
+            0.1876
+          ],
+          "log_loss": 0.5088,
+          "ece": 0.0626,
+          "reliability": 0.0051,
+          "resolution": 0.0279,
+          "uncertainty": 0.1943
+        }
+      },
+      "extra_evals_summary": {}
+    },
+    "qwen25_3b_qlora_1k_key_value": {
+      "model_id": "Qwen/Qwen2.5-3B-Instruct",
+      "serialization": "key_value",
+      "train_seconds": 1981.79,
+      "peak_vram_gb": 6.44,
+      "trainable_params": 29937664,
+      "total_params": 1728614400,
+      "temperature_T": 1.5624,
+      "platt_coef": 0.4003,
+      "platt_intercept": -0.5109,
+      "epoch_history": [
+        {
+          "epoch": 1,
+          "train_loss": 1.383507,
+          "val_loss": 0.591456
+        },
+        {
+          "epoch": 2,
+          "train_loss": 0.752209,
+          "val_loss": 0.616193
+        },
+        {
+          "epoch": 3,
+          "train_loss": 0.50328,
+          "val_loss": 0.642168
+        }
+      ],
+      "val_raw_metrics": {
+        "roc_auc": 0.6115,
+        "roc_auc_ci95": [
+          0.5239,
+          0.6902
+        ],
+        "pr_auc": 0.3851,
+        "brier": 0.1976,
+        "brier_ci95": [
+          0.1628,
+          0.2351
+        ],
+        "log_loss": 0.5915,
+        "ece": 0.132,
+        "reliability": 0.0261,
+        "resolution": 0.0184,
+        "uncertainty": 0.1924
+      },
+      "val_temp_metrics": {
+        "roc_auc": 0.6115,
+        "roc_auc_ci95": [
+          0.5239,
+          0.6902
+        ],
+        "pr_auc": 0.3851,
+        "brier": 0.191,
+        "brier_ci95": [
+          0.1655,
+          0.2188
+        ],
+        "log_loss": 0.5651,
+        "ece": 0.1144,
+        "reliability": 0.0193,
+        "resolution": 0.0184,
+        "uncertainty": 0.1924
+      },
+      "test_summary": {
+        "n_rows": 500,
+        "eval_seconds": 123.73,
+        "ms_per_row": 247.459,
+        "raw_metrics": {
+          "roc_auc": 0.6527,
+          "roc_auc_ci95": [
+            0.5989,
+            0.7053
+          ],
+          "pr_auc": 0.3736,
+          "brier": 0.1936,
+          "brier_ci95": [
+            0.1716,
+            0.2155
+          ],
+          "log_loss": 0.5858,
+          "ece": 0.0902,
+          "reliability": 0.0102,
+          "resolution": 0.0126,
+          "uncertainty": 0.1943
+        },
+        "temp_scaled_metrics": {
+          "roc_auc": 0.6527,
+          "roc_auc_ci95": [
+            0.5989,
+            0.7053
+          ],
+          "pr_auc": 0.3736,
+          "brier": 0.188,
+          "brier_ci95": [
+            0.171,
+            0.2044
+          ],
+          "log_loss": 0.5597,
+          "ece": 0.0563,
+          "reliability": 0.005,
+          "resolution": 0.0126,
+          "uncertainty": 0.1943
+        },
+        "platt_scaled_metrics": {
+          "roc_auc": 0.6527,
+          "roc_auc_ci95": [
+            0.5989,
+            0.7053
+          ],
+          "pr_auc": 0.3736,
+          "brier": 0.1856,
+          "brier_ci95": [
+            0.1673,
+            0.2037
+          ],
+          "log_loss": 0.5541,
+          "ece": 0.0485,
+          "reliability": 0.003,
+          "resolution": 0.0126,
+          "uncertainty": 0.1943
+        }
+      },
+      "extra_evals_summary": {}
+    },
+    "modernbert_22k_key_value": {
+      "model_id": "answerdotai/ModernBERT-base",
+      "serialization": "key_value",
+      "train_seconds": 2629.04,
+      "peak_vram_gb": 18.06,
+      "trainable_params": 149606402,
+      "total_params": 149606402,
+      "temperature_T": 0.9117,
+      "platt_coef": 0.972,
+      "platt_intercept": -0.3586,
+      "epoch_history": [
+        {
+          "epoch": 1,
+          "train_loss": 0.48417,
+          "val_loss": 0.433758
+        },
+        {
+          "epoch": 2,
+          "train_loss": 0.419936,
+          "val_loss": 0.449892
+        },
+        {
+          "epoch": 3,
+          "train_loss": 0.274725,
+          "val_loss": 0.498975
+        }
+      ],
+      "val_raw_metrics": {
+        "roc_auc": 0.8169,
+        "roc_auc_ci95": [
+          0.7979,
+          0.8359
+        ],
+        "pr_auc": 0.5591,
+        "brier": 0.1425,
+        "brier_ci95": [
+          0.1352,
+          0.1499
+        ],
+        "log_loss": 0.4338,
+        "ece": 0.0499,
+        "reliability": 0.0035,
+        "resolution": 0.0422,
+        "uncertainty": 0.1818
+      },
+      "val_temp_metrics": {
+        "roc_auc": 0.8169,
+        "roc_auc_ci95": [
+          0.7979,
+          0.8359
+        ],
+        "pr_auc": 0.5591,
+        "brier": 0.1424,
+        "brier_ci95": [
+          0.1346,
+          0.1502
+        ],
+        "log_loss": 0.4328,
+        "ece": 0.0439,
+        "reliability": 0.0034,
+        "resolution": 0.0422,
+        "uncertainty": 0.1818
+      },
+      "test_summary": {
+        "n_rows": 7457,
+        "eval_seconds": 111.694,
+        "ms_per_row": 14.978,
+        "raw_metrics": {
+          "roc_auc": 0.7896,
+          "roc_auc_ci95": [
+            0.7793,
+            0.7999
+          ],
+          "pr_auc": 0.5421,
+          "brier": 0.1567,
+          "brier_ci95": [
+            0.1522,
+            0.1615
+          ],
+          "log_loss": 0.4705,
+          "ece": 0.0385,
+          "reliability": 0.0031,
+          "resolution": 0.0375,
+          "uncertainty": 0.1925
+        },
+        "temp_scaled_metrics": {
+          "roc_auc": 0.7896,
+          "roc_auc_ci95": [
+            0.7793,
+            0.7999
+          ],
+          "pr_auc": 0.5421,
+          "brier": 0.1573,
+          "brier_ci95": [
+            0.1525,
+            0.1623
+          ],
+          "log_loss": 0.4723,
+          "ece": 0.0439,
+          "reliability": 0.0037,
+          "resolution": 0.0375,
+          "uncertainty": 0.1925
+        },
+        "platt_scaled_metrics": {
+          "roc_auc": 0.7896,
+          "roc_auc_ci95": [
+            0.7793,
+            0.7999
+          ],
+          "pr_auc": 0.5421,
+          "brier": 0.1546,
+          "brier_ci95": [
+            0.1497,
+            0.1596
+          ],
+          "log_loss": 0.4667,
+          "ece": 0.0264,
+          "reliability": 0.001,
+          "resolution": 0.0375,
+          "uncertainty": 0.1925
+        }
+      },
+      "extra_evals_summary": {
+        "holdout_500": {
+          "n_rows": 500,
+          "eval_seconds": 7.46,
+          "ms_per_row": 14.921,
+          "raw_metrics": {
+            "roc_auc": 0.801,
+            "roc_auc_ci95": [
+              0.7639,
+              0.8393
+            ],
+            "pr_auc": 0.5465,
+            "brier": 0.1551,
+            "brier_ci95": [
+              0.138,
+              0.1723
+            ],
+            "log_loss": 0.4556,
+            "ece": 0.0598,
+            "reliability": 0.006,
+            "resolution": 0.0444,
+            "uncertainty": 0.1943
+          },
+          "temp_scaled_metrics": {
+            "roc_auc": 0.801,
+            "roc_auc_ci95": [
+              0.7639,
+              0.8393
+            ],
+            "pr_auc": 0.5465,
+            "brier": 0.1561,
+            "brier_ci95": [
+              0.1378,
+              0.174
+            ],
+            "log_loss": 0.4565,
+            "ece": 0.0632,
+            "reliability": 0.007,
+            "resolution": 0.0444,
+            "uncertainty": 0.1943
+          },
+          "platt_scaled_metrics": {
+            "roc_auc": 0.801,
+            "roc_auc_ci95": [
+              0.7639,
+              0.8393
+            ],
+            "pr_auc": 0.5465,
+            "brier": 0.1554,
+            "brier_ci95": [
+              0.1366,
+              0.1739
+            ],
+            "log_loss": 0.4562,
+            "ece": 0.0627,
+            "reliability": 0.0063,
+            "resolution": 0.0444,
+            "uncertainty": 0.1943
+          }
+        }
+      }
+    }
+  },
+  "holdout_500_comparison": [
+    {
+      "label": "Tabular Only (LogReg, 1k)",
+      "group": "tabular",
+      "roc_auc": 0.6475,
+      "roc_auc_ci95": [
+        0.5992,
+        0.7034
+      ],
+      "pr_auc": 0.3858,
+      "brier": 0.1854,
+      "brier_ci95": [
+        0.1663,
+        0.2061
+      ],
+      "log_loss": 0.5618,
+      "ece": 0.046,
+      "reliability": 0.0039,
+      "resolution": 0.0124,
+      "uncertainty": 0.1943,
+      "model": "Tabular Only (LogReg)",
+      "family": "Part 1 Anchor"
+    },
+    {
+      "label": "Qwen2.5-3B QLoRA (1k, Temp)",
+      "group": "qwen_1k",
+      "roc_auc": 0.6527,
+      "roc_auc_ci95": [
+        0.5989,
+        0.7053
+      ],
+      "pr_auc": 0.3736,
+      "brier": 0.188,
+      "brier_ci95": [
+        0.171,
+        0.2044
+      ],
+      "log_loss": 0.5597,
+      "ece": 0.0563,
+      "reliability": 0.005,
+      "resolution": 0.0126,
+      "uncertainty": 0.1943
+    },
+    {
+      "label": "ModernBERT-1k (Key-Value)",
+      "group": "ft_1k",
+      "roc_auc": 0.721,
+      "roc_auc_ci95": [
+        0.6745,
+        0.7663
+      ],
+      "pr_auc": 0.5026,
+      "brier": 0.1714,
+      "brier_ci95": [
+        0.1518,
+        0.1916
+      ],
+      "log_loss": 0.5152,
+      "ece": 0.0575,
+      "reliability": 0.0081,
+      "resolution": 0.0276,
+      "uncertainty": 0.1943
+    },
+    {
+      "label": "ModernBERT-1k (Narrative Only)",
+      "group": "ft_1k",
+      "roc_auc": 0.7219,
+      "roc_auc_ci95": [
+        0.6746,
+        0.7679
+      ],
+      "pr_auc": 0.5003,
+      "brier": 0.1698,
+      "brier_ci95": [
+        0.1533,
+        0.1868
+      ],
+      "log_loss": 0.5112,
+      "ece": 0.0405,
+      "reliability": 0.0029,
+      "resolution": 0.0245,
+      "uncertainty": 0.1943
+    },
+    {
+      "label": "ModernBERT-1k (Natural Language)",
+      "group": "ft_1k",
+      "roc_auc": 0.736,
+      "roc_auc_ci95": [
+        0.6899,
+        0.7814
+      ],
+      "pr_auc": 0.5219,
+      "brier": 0.167,
+      "brier_ci95": [
+        0.1507,
+        0.1833
+      ],
+      "log_loss": 0.5028,
+      "ece": 0.0466,
+      "reliability": 0.0034,
+      "resolution": 0.0279,
+      "uncertainty": 0.1943
+    },
+    {
+      "label": "Part 1: Gen Struct + TF-IDF (1k)",
+      "group": "twostep",
+      "roc_auc": 0.7583,
+      "roc_auc_ci95": [
+        0.7123,
+        0.804
+      ],
+      "pr_auc": 0.4965,
+      "brier": 0.165,
+      "brier_ci95": [
+        0.146,
+        0.1848
+      ],
+      "log_loss": 0.5039,
+      "ece": 0.0459,
+      "reliability": 0.0034,
+      "resolution": 0.0337,
+      "uncertainty": 0.1943,
+      "model": "Tabular + Gen Struct + TF-IDF",
+      "family": "Part 1 Anchor"
+    },
+    {
+      "label": "Part 2: Decision + TF-IDF (1k)",
+      "group": "twostep",
+      "roc_auc": 0.7811,
+      "roc_auc_ci95": [
+        0.737,
+        0.8234
+      ],
+      "pr_auc": 0.5322,
+      "brier": 0.1593,
+      "brier_ci95": [
+        0.14,
+        0.1792
+      ],
+      "log_loss": 0.4842,
+      "ece": 0.043,
+      "reliability": 0.0031,
+      "resolution": 0.0376,
+      "uncertainty": 0.1943,
+      "model": "Tabular + Decision All + TF-IDF",
+      "family": "Decision Fused"
+    },
+    {
+      "label": "ModernBERT-22k (Key-Value, Raw)",
+      "group": "ft_22k",
+      "roc_auc": 0.801,
+      "roc_auc_ci95": [
+        0.7639,
+        0.8393
+      ],
+      "pr_auc": 0.5465,
+      "brier": 0.1551,
+      "brier_ci95": [
+        0.138,
+        0.1723
+      ],
+      "log_loss": 0.4556,
+      "ece": 0.0598,
+      "reliability": 0.006,
+      "resolution": 0.0444,
+      "uncertainty": 0.1943
+    }
+  ],
+  "full_7457_comparison": {
+    "part1_tabular_only_logreg": {
+      "roc_auc": 0.6842054998825019,
+      "pr_auc": 0.4263990362413343,
+      "brier": 0.17719451814857964,
+      "log_loss": 0.5331185876417646,
+      "model": "Tabular Only (LogReg)",
+      "fit_seconds": 0.16
+    },
+    "part1_tabular_only_hgb": {
+      "roc_auc": 0.6910496241741975,
+      "pr_auc": 0.43974466092944864,
+      "brier": 0.17557134721175507,
+      "log_loss": 0.5289615678775984,
+      "model": "Tabular Only (HistGradientBoosting)",
+      "fit_seconds": 0.32
+    },
+    "part1_text_only_tfidf": {
+      "roc_auc": 0.7760895753966075,
+      "pr_auc": 0.5215014179041706,
+      "brier": 0.1585482381217477,
+      "log_loss": 0.4797433472043495,
+      "model": "Text Only (TF-IDF LogReg)",
+      "fit_seconds": 9.56
+    },
+    "part1_tabular_tfidf_15k": {
+      "roc_auc": 0.7816931046734357,
+      "pr_auc": 0.5322944138161417,
+      "brier": 0.15715911205796096,
+      "log_loss": 0.4751598181056127,
+      "model": "Tabular + TF-IDF (15k)",
+      "fit_seconds": 29.8
+    },
+    "modernbert_22k_raw": {
+      "roc_auc": 0.7896,
+      "roc_auc_ci95": [
+        0.7793,
+        0.7999
+      ],
+      "pr_auc": 0.5421,
+      "brier": 0.1567,
+      "brier_ci95": [
+        0.1522,
+        0.1615
+      ],
+      "log_loss": 0.4705,
+      "ece": 0.0385,
+      "reliability": 0.0031,
+      "resolution": 0.0375,
+      "uncertainty": 0.1925
+    },
+    "modernbert_22k_temp": {
+      "roc_auc": 0.7896,
+      "roc_auc_ci95": [
+        0.7793,
+        0.7999
+      ],
+      "pr_auc": 0.5421,
+      "brier": 0.1573,
+      "brier_ci95": [
+        0.1525,
+        0.1623
+      ],
+      "log_loss": 0.4723,
+      "ece": 0.0439,
+      "reliability": 0.0037,
+      "resolution": 0.0375,
+      "uncertainty": 0.1925
+    },
+    "modernbert_22k_platt": {
+      "roc_auc": 0.7896,
+      "roc_auc_ci95": [
+        0.7793,
+        0.7999
+      ],
+      "pr_auc": 0.5421,
+      "brier": 0.1546,
+      "brier_ci95": [
+        0.1497,
+        0.1596
+      ],
+      "log_loss": 0.4667,
+      "ece": 0.0264,
+      "reliability": 0.001,
+      "resolution": 0.0375,
+      "uncertainty": 0.1925
+    }
+  },
+  "paired_bootstrap_500": {
+    "mb1k_natlang_vs_part2_twostep": {
+      "delta_roc_auc": -0.0452,
+      "delta_roc_auc_ci95": [
+        -0.0948,
+        0.0046
+      ],
+      "p_roc_auc": 0.082,
+      "delta_pr_auc": -0.0103,
+      "delta_pr_auc_ci95": [
+        -0.087,
+        0.0606
+      ],
+      "delta_brier": 0.0077,
+      "delta_brier_ci95": [
+        -0.0053,
+        0.0204
+      ],
+      "p_brier": 0.262
+    },
+    "mb1k_kv_vs_part2_twostep": {
+      "delta_roc_auc": -0.0602,
+      "delta_roc_auc_ci95": [
+        -0.1097,
+        -0.0085
+      ],
+      "p_roc_auc": 0.026,
+      "delta_pr_auc": -0.0296,
+      "delta_pr_auc_ci95": [
+        -0.1112,
+        0.0437
+      ],
+      "delta_brier": 0.0121,
+      "delta_brier_ci95": [
+        -0.0019,
+        0.0253
+      ],
+      "p_brier": 0.086
+    },
+    "mb1k_narrative_vs_part2_twostep": {
+      "delta_roc_auc": -0.0593,
+      "delta_roc_auc_ci95": [
+        -0.1111,
+        -0.0082
+      ],
+      "p_roc_auc": 0.028,
+      "delta_pr_auc": -0.0319,
+      "delta_pr_auc_ci95": [
+        -0.1126,
+        0.0414
+      ],
+      "delta_brier": 0.0105,
+      "delta_brier_ci95": [
+        -0.0031,
+        0.0239
+      ],
+      "p_brier": 0.122
+    },
+    "qwen3b_qlora_vs_part2_twostep": {
+      "delta_roc_auc": -0.1284,
+      "delta_roc_auc_ci95": [
+        -0.186,
+        -0.0713
+      ],
+      "p_roc_auc": 0.0,
+      "delta_pr_auc": -0.1586,
+      "delta_pr_auc_ci95": [
+        -0.2464,
+        -0.0739
+      ],
+      "delta_brier": 0.0287,
+      "delta_brier_ci95": [
+        0.0134,
+        0.0437
+      ],
+      "p_brier": 0.0
+    },
+    "mb1k_natlang_vs_narrative_only": {
+      "delta_roc_auc": 0.0141,
+      "delta_roc_auc_ci95": [
+        -0.0059,
+        0.0331
+      ],
+      "p_roc_auc": 0.144,
+      "delta_pr_auc": 0.0216,
+      "delta_pr_auc_ci95": [
+        -0.009,
+        0.054
+      ],
+      "delta_brier": -0.0019,
+      "delta_brier_ci95": [
+        -0.0066,
+        0.0026
+      ],
+      "p_brier": 0.388
+    },
+    "mb1k_natlang_vs_kv": {
+      "delta_roc_auc": 0.015,
+      "delta_roc_auc_ci95": [
+        -0.0009,
+        0.0314
+      ],
+      "p_roc_auc": 0.064,
+      "delta_pr_auc": 0.0193,
+      "delta_pr_auc_ci95": [
+        -0.0091,
+        0.048
+      ],
+      "delta_brier": -0.0036,
+      "delta_brier_ci95": [
+        -0.0075,
+        0.0004
+      ],
+      "p_brier": 0.082
+    },
+    "mb22k_kv_vs_part2_twostep_on_500": {
+      "delta_roc_auc": 0.0198,
+      "delta_roc_auc_ci95": [
+        -0.021,
+        0.0582
+      ],
+      "p_roc_auc": 0.336,
+      "delta_pr_auc": 0.0144,
+      "delta_pr_auc_ci95": [
+        -0.065,
+        0.0937
+      ],
+      "delta_brier": -0.0042,
+      "delta_brier_ci95": [
+        -0.0186,
+        0.0095
+      ],
+      "p_brier": 0.554
+    },
+    "mb22k_kv_vs_mb1k_kv_on_500": {
+      "delta_roc_auc": 0.08,
+      "delta_roc_auc_ci95": [
+        0.0405,
+        0.1209
+      ],
+      "p_roc_auc": 0.0,
+      "delta_pr_auc": 0.0439,
+      "delta_pr_auc_ci95": [
+        -0.0202,
+        0.118
+      ],
+      "delta_brier": -0.0163,
+      "delta_brier_ci95": [
+        -0.0309,
+        -0.0015
+      ],
+      "p_brier": 0.026
+    },
+    "mb22k_kv_vs_qwen3b_on_500": {
+      "delta_roc_auc": 0.1482,
+      "delta_roc_auc_ci95": [
+        0.093,
+        0.2029
+      ],
+      "p_roc_auc": 0.0,
+      "delta_pr_auc": 0.1729,
+      "delta_pr_auc_ci95": [
+        0.0816,
+        0.254
+      ],
+      "delta_brier": -0.0329,
+      "delta_brier_ci95": [
+        -0.0494,
+        -0.0173
+      ],
+      "p_brier": 0.0
+    }
+  },
+  "calibration_curves_500": {
+    "qwen_raw": {
+      "mean_p": [
+        0.036,
+        0.0667,
+        0.0933,
+        0.1218,
+        0.1581,
+        0.1994,
+        0.2468,
+        0.3255,
+        0.4211,
+        0.609
+      ],
+      "emp_y": [
+        0.1,
+        0.14,
+        0.14,
+        0.28,
+        0.2,
+        0.34,
+        0.28,
+        0.4,
+        0.3,
+        0.46
+      ]
+    },
+    "qwen_temp": {
+      "mean_p": [
+        0.1071,
+        0.1557,
+        0.1891,
+        0.22,
+        0.2551,
+        0.2909,
+        0.3286,
+        0.3852,
+        0.4492,
+        0.5741
+      ],
+      "emp_y": [
+        0.1,
+        0.14,
+        0.14,
+        0.28,
+        0.2,
+        0.34,
+        0.28,
+        0.4,
+        0.3,
+        0.46
+      ]
+    },
+    "mb1k_nat_temp": {
+      "mean_p": [
+        0.0659,
+        0.1086,
+        0.148,
+        0.1819,
+        0.2179,
+        0.2611,
+        0.3154,
+        0.3678,
+        0.4398,
+        0.5705
+      ],
+      "emp_y": [
+        0.02,
+        0.04,
+        0.14,
+        0.22,
+        0.34,
+        0.22,
+        0.34,
+        0.28,
+        0.46,
+        0.58
+      ]
+    },
+    "mb22k_raw": {
+      "mean_p": [
+        0.0139,
+        0.0383,
+        0.0747,
+        0.1319,
+        0.2109,
+        0.2755,
+        0.3548,
+        0.4575,
+        0.5792,
+        0.7319
+      ],
+      "emp_y": [
+        0.0,
+        0.0,
+        0.02,
+        0.14,
+        0.32,
+        0.24,
+        0.36,
+        0.52,
+        0.42,
+        0.62
+      ]
+    },
+    "part2_best": {
+      "mean_p": [
+        0.0202,
+        0.0453,
+        0.0777,
+        0.118,
+        0.1613,
+        0.2081,
+        0.2731,
+        0.3588,
+        0.4873,
+        0.6685
+      ],
+      "emp_y": [
+        0.02,
+        0.08,
+        0.06,
+        0.1,
+        0.22,
+        0.24,
+        0.4,
+        0.42,
+        0.5,
+        0.6
+      ]
+    }
+  },
+  "disagreement_examples_500": [
+    {
+      "bucket": "22k + Part 2 catch relief; 1k FT misses",
+      "complaint_id": 2435250,
+      "product": "Bank account or service",
+      "issue": "Deposits and withdrawals",
+      "company": "JPMORGAN CHASE & CO.",
+      "y": 1,
+      "outcome": "Closed with monetary relief",
+      "p_tab": 0.264,
+      "p_part2_twostep": 0.574,
+      "p_mb1k_natlang": 0.225,
+      "p_qwen3b_qlora": 0.41,
+      "p_mb22k_kv": 0.535,
+      "excerpt": "I currently have XXXX accounts with Chase XXXX personal and XXXX joint. On my personal I was charged XXXX {$34.00} dollar charges for insufficient funds on my personal acct. As far as I understand if you cover your\u2026"
+    },
+    {
+      "bucket": "ModernBERT-22k catches relief; Part 2 misses",
+      "complaint_id": 2446931,
+      "product": "Bank account or service",
+      "issue": "Problems caused by my funds being low",
+      "company": "BANK OF AMERICA, NATIONAL ASSOCIATION",
+      "y": 1,
+      "outcome": "Closed with monetary relief",
+      "p_tab": 0.015,
+      "p_part2_twostep": 0.039,
+      "p_mb1k_natlang": 0.415,
+      "p_qwen3b_qlora": 0.637,
+      "p_mb22k_kv": 0.646,
+      "excerpt": "Bank of America has encouraged users to sign up for notifications when their account balances get below a certain amount. I have set up these aler ts. On the morning of X/XX/2017 , I received an alert that my balance\u2026"
+    },
+    {
+      "bucket": "Part 2 catches relief; ModernBERT-22k underpredicts",
+      "complaint_id": 2432601,
+      "product": "Bank account or service",
+      "issue": "Problems caused by my funds being low",
+      "company": "JPMORGAN CHASE & CO.",
+      "y": 1,
+      "outcome": "Closed with monetary relief",
+      "p_tab": 0.452,
+      "p_part2_twostep": 0.605,
+      "p_mb1k_natlang": 0.216,
+      "p_qwen3b_qlora": 0.278,
+      "p_mb22k_kv": 0.267,
+      "excerpt": "This is regarding Chase bank. I had my Wallet stolen on the night of XX/XX/2017 I Called the bank at XXXX on XX/XX/XXXX at XXXX to freeze my account. The warning was placed on the account for any suspicious activity.\u2026"
+    },
+    {
+      "bucket": "Small-data FT false positive avoided at 22k",
+      "complaint_id": 2447058,
+      "product": "Credit card",
+      "issue": "Other",
+      "company": "DISCOVER BANK",
+      "y": 0,
+      "outcome": "Closed with explanation",
+      "p_tab": 0.138,
+      "p_part2_twostep": 0.039,
+      "p_mb1k_natlang": 0.119,
+      "p_qwen3b_qlora": 0.803,
+      "p_mb22k_kv": 0.016,
+      "excerpt": "After review of my credit reports in XXXX XXXX I noted an adverse item from Discover Card Services o n the XXXX reporting agencies. I disputed the negative reporting directly with XXXX XXXX XXXX XXXX on XXXX XXXX ,\u2026"
+    }
+  ]
+}
