@@ -40,6 +40,7 @@ Chronological holdout benchmark predicting whether a Credit Card or Bank Account
 
 - [`run_gemini_experiment.py`](./run_gemini_experiment.py) — Part 1 live `gemini-3.1-flash-lite` + classical benchmark (`1,500` rows, `1,000` train / `500` test).
 - [`run_decision_experiment.py`](./run_decision_experiment.py) — Part 2 live `gemini-decision-1` benchmark (`POST /v1beta/decisions`, `noul` vs. `choice` vs. prior-prompted framing, continuous 10-feature extraction, Brier decomposition & ECE, log-odds fusion).
+- [`part3_colab_finetune.ipynb`](./part3_colab_finetune.ipynb) — Part 3 Google Colab Pro (L4 GPU) fine-tuning notebook (`ModernBERT-base` across 3 serializations, `Qwen2.5-3B-Instruct` 4-bit QLoRA classification head, and full `22,369`-row scaling run).
 - [`run_experiment.py`](./run_experiment.py) — Offline full-window (`29,826`-row, `22,369` train / `7,457` test) classical benchmark (`Tabular`, `Regex`, `Dense LSA`, `TF-IDF`).
 - [`gemini_batch_blueprint.py`](./gemini_batch_blueprint.py) — Drop-in Pydantic `ComplaintSignals` schema and `google-genai` Batch API submission helper (`gemini-3.1-flash-lite`).
 - [`results_gemini.json`](./results_gemini.json) / [`results_decision.json`](./results_decision.json) / [`results.json`](./results.json) — Complete recorded metrics, API telemetry, Wald SE coefficients, and holdout examples.
@@ -65,3 +66,13 @@ cp .env.example .env
 python run_gemini_experiment.py      # Part 1: gemini-3.1-flash-lite
 python run_decision_experiment.py    # Part 2: gemini-decision-1
 ```
+
+---
+
+## Part 3: End-to-End Fine-Tuning on Google Colab (L4 GPU)
+
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/JBed/cfpb-tabular-plus-text/blob/main/part3_colab_finetune.ipynb)
+
+1. Open [`part3_colab_finetune.ipynb`](https://colab.research.google.com/github/JBed/cfpb-tabular-plus-text/blob/main/part3_colab_finetune.ipynb) in Google Colab.
+2. Select **Runtime → Change runtime type → L4 GPU** (no Hugging Face token required).
+3. Click **Runtime → Run all** to train all 5 runs (`ModernBERT-base` ablations, `Qwen2.5-3B-Instruct` 4-bit QLoRA, and the full `22,369`-train scaling run) and download `results_part3_colab.json`.
