@@ -1,0 +1,637 @@
+{
+  "model": "gemini-decision-2",
+  "endpoint": "https://generativelanguage.googleapis.com/v1beta/decisions",
+  "corpus": {
+    "n_corpus_rows": 11688,
+    "date_start": "2017-04-24",
+    "date_end": "2018-04-25",
+    "n_debt_types": 6,
+    "n_issues": 6,
+    "n_subissues": 25,
+    "n_naive_cartesian_leaves": 150,
+    "nmi_debt_type_vs_issue": 0.0291,
+    "nmi_issue_vs_subissue": 0.7415,
+    "h_issue_given_subissue": 0.0,
+    "dt_x_issue_nonempty_cells": 36,
+    "dt_x_issue_total_cells": 36,
+    "ct_dt_iss_rows": [
+      "Auto debt",
+      "Credit card debt",
+      "Medical debt",
+      "Mortgage debt",
+      "Payday loan debt",
+      "Student loan debt"
+    ],
+    "ct_dt_iss_cols": [
+      "Attempts to collect debt not owed",
+      "Communication tactics",
+      "False statements or representation",
+      "Threatened to contact someone or share information improperly",
+      "Took or threatened to take negative or legal action",
+      "Written notification about debt"
+    ],
+    "ct_iss_si_rows": [
+      "Attempts to collect debt not owed",
+      "Communication tactics",
+      "False statements or representation",
+      "Threatened to contact someone or share information improperly",
+      "Took or threatened to take negative or legal action",
+      "Written notification about debt"
+    ],
+    "ct_iss_si_cols": [
+      "Attempted to collect wrong amount",
+      "Called before 8am or after 9pm",
+      "Collected or attempted to collect exempt funds",
+      "Contacted you after you asked them to stop",
+      "Contacted your employer",
+      "Debt is not yours",
+      "Debt was already discharged in bankruptcy and is no longer owed",
+      "Debt was paid",
+      "Debt was result of identity theft",
+      "Didn't receive enough information to verify debt",
+      "Didn't receive notice of right to dispute",
+      "Frequent or repeated calls",
+      "Impersonated attorney, law enforcement, or government official",
+      "Indicated you were committing crime by not paying debt",
+      "Notification didn't disclose it was an attempt to collect a debt",
+      "Seized or attempted to seize your property",
+      "Sued you in a state where you do not live or did not sign for the debt",
+      "Sued you without properly notifying you of lawsuit",
+      "Talked to a third-party about your debt",
+      "Threatened or suggested your credit would be damaged",
+      "Threatened to arrest you or take you to jail if you do not pay",
+      "Threatened to sue you for very old debt",
+      "Told you not to respond to a lawsuit they filed against you",
+      "Used obscene, profane, or other abusive language",
+      "You told them to stop contacting you, but they keep trying"
+    ]
+  },
+  "holdout": {
+    "n_rows": 500,
+    "n_naive_paired": 201,
+    "date_start": "2018-03-20",
+    "date_end": "2018-04-25",
+    "mean_words": 156.1,
+    "p95_words": 479.0,
+    "debt_type_counts": {
+      "Medical debt": 222,
+      "Credit card debt": 174,
+      "Auto debt": 33,
+      "Student loan debt": 30,
+      "Mortgage debt": 27,
+      "Payday loan debt": 14
+    },
+    "issue_counts": {
+      "Attempts to collect debt not owed": 206,
+      "Written notification about debt": 118,
+      "Took or threatened to take negative or legal action": 56,
+      "Communication tactics": 54,
+      "False statements or representation": 50,
+      "Threatened to contact someone or share information improperly": 16
+    },
+    "distinct_subissues": 24
+  },
+  "architectures": {
+    "naive_150_flat": {
+      "n_eval": 201,
+      "debt_type_acc": 0.791,
+      "debt_type_acc_ci95": [
+        0.7313,
+        0.8458
+      ],
+      "parent_issue_acc": 0.5821,
+      "parent_issue_acc_ci95": [
+        0.5124,
+        0.6567
+      ],
+      "parent_issue_macro_f1": 0.543,
+      "leaf_exact_acc": 0.4627,
+      "leaf_exact_acc_ci95": [
+        0.398,
+        0.5323
+      ],
+      "leaf_macro_f1": 0.3334,
+      "full_3tuple_acc": 0.3781,
+      "full_3tuple_acc_ci95": [
+        0.3134,
+        0.4428
+      ],
+      "top2_leaf_recall": 0.6318,
+      "parent_brier_mc": 0.5807,
+      "parent_log_loss": 1.2002,
+      "parent_top1_ece": 0.1676,
+      "leaf_brier_mc": 0.7389,
+      "leaf_log_loss": 1.9623,
+      "leaf_top1_ece": 0.2017,
+      "latency_ms_p50": 368.9,
+      "latency_ms_p95": 576.6,
+      "latency_ms_mean": 387.3,
+      "tokens_mean": 4655.8,
+      "tokens_total": 935815,
+      "usd_per_10k": 4.66
+    },
+    "p1a_cascade_top1": {
+      "n_eval": 500,
+      "debt_type_acc": 0.818,
+      "debt_type_acc_ci95": [
+        0.782,
+        0.852
+      ],
+      "parent_issue_acc": 0.54,
+      "parent_issue_acc_ci95": [
+        0.498,
+        0.584
+      ],
+      "parent_issue_macro_f1": 0.3942,
+      "leaf_exact_acc": 0.426,
+      "leaf_exact_acc_ci95": [
+        0.386,
+        0.468
+      ],
+      "leaf_macro_f1": 0.2525,
+      "full_3tuple_acc": 0.348,
+      "full_3tuple_acc_ci95": [
+        0.308,
+        0.39
+      ],
+      "top2_leaf_recall": 0.51,
+      "parent_brier_mc": 0.6236,
+      "parent_log_loss": 1.2935,
+      "parent_top1_ece": 0.1564,
+      "leaf_brier_mc": 0.7757,
+      "leaf_log_loss": 6.8047,
+      "leaf_top1_ece": 0.1416,
+      "latency_ms_p50": 253.8,
+      "latency_ms_p95": 340.8,
+      "latency_ms_mean": 265.2,
+      "tokens_mean": 717.9,
+      "tokens_total": 358943,
+      "usd_per_10k": 0.72
+    },
+    "p1b_cascade_top2_gated": {
+      "n_eval": 500,
+      "debt_type_acc": 0.818,
+      "debt_type_acc_ci95": [
+        0.782,
+        0.852
+      ],
+      "parent_issue_acc": 0.522,
+      "parent_issue_acc_ci95": [
+        0.478,
+        0.566
+      ],
+      "parent_issue_macro_f1": 0.3679,
+      "leaf_exact_acc": 0.418,
+      "leaf_exact_acc_ci95": [
+        0.376,
+        0.46
+      ],
+      "leaf_macro_f1": 0.2418,
+      "full_3tuple_acc": 0.344,
+      "full_3tuple_acc_ci95": [
+        0.304,
+        0.384
+      ],
+      "top2_leaf_recall": 0.6,
+      "parent_brier_mc": 0.6236,
+      "parent_log_loss": 1.2935,
+      "parent_top1_ece": 0.1608,
+      "leaf_brier_mc": 0.7366,
+      "leaf_log_loss": 4.8435,
+      "leaf_top1_ece": 0.153,
+      "latency_ms_p50": 252.5,
+      "latency_ms_p95": 354.9,
+      "latency_ms_mean": 264.2,
+      "tokens_mean": 788.2,
+      "tokens_total": 394096,
+      "usd_per_10k": 0.79
+    },
+    "p2_speculative_greedy": {
+      "n_eval": 500,
+      "debt_type_acc": 0.818,
+      "debt_type_acc_ci95": [
+        0.782,
+        0.852
+      ],
+      "parent_issue_acc": 0.54,
+      "parent_issue_acc_ci95": [
+        0.498,
+        0.584
+      ],
+      "parent_issue_macro_f1": 0.3942,
+      "leaf_exact_acc": 0.43,
+      "leaf_exact_acc_ci95": [
+        0.388,
+        0.47
+      ],
+      "leaf_macro_f1": 0.2572,
+      "full_3tuple_acc": 0.352,
+      "full_3tuple_acc_ci95": [
+        0.312,
+        0.392
+      ],
+      "top2_leaf_recall": 0.624,
+      "parent_brier_mc": 0.6236,
+      "parent_log_loss": 1.2935,
+      "parent_top1_ece": 0.1564,
+      "leaf_brier_mc": 0.7204,
+      "leaf_log_loss": 1.8882,
+      "leaf_top1_ece": 0.1409,
+      "latency_ms_p50": 144.1,
+      "latency_ms_p95": 207.7,
+      "latency_ms_mean": 160.3,
+      "tokens_mean": 1145.8,
+      "tokens_total": 572882,
+      "usd_per_10k": 1.15
+    },
+    "p2_speculative_joint": {
+      "n_eval": 500,
+      "debt_type_acc": 0.818,
+      "debt_type_acc_ci95": [
+        0.782,
+        0.852
+      ],
+      "parent_issue_acc": 0.522,
+      "parent_issue_acc_ci95": [
+        0.478,
+        0.566
+      ],
+      "parent_issue_macro_f1": 0.3683,
+      "leaf_exact_acc": 0.422,
+      "leaf_exact_acc_ci95": [
+        0.382,
+        0.464
+      ],
+      "leaf_macro_f1": 0.2434,
+      "full_3tuple_acc": 0.348,
+      "full_3tuple_acc_ci95": [
+        0.308,
+        0.388
+      ],
+      "top2_leaf_recall": 0.624,
+      "parent_brier_mc": 0.6236,
+      "parent_log_loss": 1.2935,
+      "parent_top1_ece": 0.1608,
+      "leaf_brier_mc": 0.7204,
+      "leaf_log_loss": 1.8882,
+      "leaf_top1_ece": 0.1489,
+      "latency_ms_p50": 144.1,
+      "latency_ms_p95": 207.7,
+      "latency_ms_mean": 160.3,
+      "tokens_mean": 1145.8,
+      "tokens_total": 572882,
+      "usd_per_10k": 1.15
+    },
+    "p3_factored_flat25": {
+      "n_eval": 500,
+      "debt_type_acc": 0.818,
+      "debt_type_acc_ci95": [
+        0.782,
+        0.852
+      ],
+      "parent_issue_acc": 0.578,
+      "parent_issue_acc_ci95": [
+        0.536,
+        0.62
+      ],
+      "parent_issue_macro_f1": 0.5205,
+      "leaf_exact_acc": 0.482,
+      "leaf_exact_acc_ci95": [
+        0.438,
+        0.528
+      ],
+      "leaf_macro_f1": 0.3263,
+      "full_3tuple_acc": 0.392,
+      "full_3tuple_acc_ci95": [
+        0.348,
+        0.436
+      ],
+      "top2_leaf_recall": 0.642,
+      "parent_brier_mc": 0.5849,
+      "parent_log_loss": 1.2208,
+      "parent_top1_ece": 0.1515,
+      "leaf_brier_mc": 0.7073,
+      "leaf_log_loss": 1.8689,
+      "leaf_top1_ece": 0.169,
+      "latency_ms_p50": 140.6,
+      "latency_ms_p95": 202.7,
+      "latency_ms_mean": 148.5,
+      "tokens_mean": 966.8,
+      "tokens_total": 483382,
+      "usd_per_10k": 0.97
+    }
+  },
+  "paired_naive_subset": {
+    "n_rows": 201,
+    "naive_150_flat": {
+      "n_eval": 201,
+      "debt_type_acc": 0.791,
+      "debt_type_acc_ci95": [
+        0.7313,
+        0.8458
+      ],
+      "parent_issue_acc": 0.5821,
+      "parent_issue_acc_ci95": [
+        0.5124,
+        0.6567
+      ],
+      "parent_issue_macro_f1": 0.543,
+      "leaf_exact_acc": 0.4627,
+      "leaf_exact_acc_ci95": [
+        0.398,
+        0.5323
+      ],
+      "leaf_macro_f1": 0.3334,
+      "full_3tuple_acc": 0.3781,
+      "full_3tuple_acc_ci95": [
+        0.3134,
+        0.4428
+      ],
+      "top2_leaf_recall": 0.6318,
+      "parent_brier_mc": 0.5807,
+      "parent_log_loss": 1.2002,
+      "parent_top1_ece": 0.1676,
+      "leaf_brier_mc": 0.7389,
+      "leaf_log_loss": 1.9623,
+      "leaf_top1_ece": 0.2017,
+      "latency_ms_p50": 368.9,
+      "latency_ms_p95": 576.6,
+      "latency_ms_mean": 387.3,
+      "tokens_mean": 4655.8,
+      "tokens_total": 935815,
+      "usd_per_10k": 4.66
+    },
+    "p2_speculative_joint": {
+      "n_eval": 201,
+      "debt_type_acc": 0.8209,
+      "debt_type_acc_ci95": [
+        0.766,
+        0.8706
+      ],
+      "parent_issue_acc": 0.5323,
+      "parent_issue_acc_ci95": [
+        0.4626,
+        0.597
+      ],
+      "parent_issue_macro_f1": 0.3961,
+      "leaf_exact_acc": 0.403,
+      "leaf_exact_acc_ci95": [
+        0.3383,
+        0.4677
+      ],
+      "leaf_macro_f1": 0.2364,
+      "full_3tuple_acc": 0.3333,
+      "full_3tuple_acc_ci95": [
+        0.2687,
+        0.398
+      ],
+      "top2_leaf_recall": 0.607,
+      "parent_brier_mc": 0.5813,
+      "parent_log_loss": 1.1741,
+      "parent_top1_ece": 0.1436,
+      "leaf_brier_mc": 0.7042,
+      "leaf_log_loss": 1.8282,
+      "leaf_top1_ece": 0.1556,
+      "latency_ms_p50": 142.7,
+      "latency_ms_p95": 218.0,
+      "latency_ms_mean": 151.4,
+      "tokens_mean": 1147.8,
+      "tokens_total": 230707,
+      "usd_per_10k": 1.15
+    },
+    "p3_factored_flat25": {
+      "n_eval": 201,
+      "debt_type_acc": 0.8209,
+      "debt_type_acc_ci95": [
+        0.766,
+        0.8706
+      ],
+      "parent_issue_acc": 0.592,
+      "parent_issue_acc_ci95": [
+        0.5224,
+        0.6618
+      ],
+      "parent_issue_macro_f1": 0.5569,
+      "leaf_exact_acc": 0.4826,
+      "leaf_exact_acc_ci95": [
+        0.4178,
+        0.5522
+      ],
+      "leaf_macro_f1": 0.3504,
+      "full_3tuple_acc": 0.393,
+      "full_3tuple_acc_ci95": [
+        0.3234,
+        0.4577
+      ],
+      "top2_leaf_recall": 0.6368,
+      "parent_brier_mc": 0.5641,
+      "parent_log_loss": 1.1264,
+      "parent_top1_ece": 0.1599,
+      "leaf_brier_mc": 0.706,
+      "leaf_log_loss": 1.8207,
+      "leaf_top1_ece": 0.1705,
+      "latency_ms_p50": 142.7,
+      "latency_ms_p95": 207.3,
+      "latency_ms_mean": 151.7,
+      "tokens_mean": 968.8,
+      "tokens_total": 194728,
+      "usd_per_10k": 0.97
+    }
+  },
+  "paired_tests": {
+    "p3_flat25_vs_p1a_cascade_leaf": {
+      "delta_acc": 0.056,
+      "delta_acc_ci95": [
+        0.008,
+        0.098
+      ],
+      "a_only_correct": 76,
+      "b_only_correct": 48,
+      "mcnemar_p": 0.015
+    },
+    "p3_flat25_vs_p1a_cascade_parent": {
+      "delta_acc": 0.038,
+      "delta_acc_ci95": [
+        -0.006,
+        0.082
+      ],
+      "a_only_correct": 75,
+      "b_only_correct": 56,
+      "mcnemar_p": 0.1155
+    },
+    "p2_joint_vs_p1a_cascade_leaf": {
+      "delta_acc": -0.004,
+      "delta_acc_ci95": [
+        -0.018,
+        0.008
+      ],
+      "a_only_correct": 6,
+      "b_only_correct": 8,
+      "mcnemar_p": 0.7905
+    },
+    "p3_flat25_vs_p2_joint_leaf": {
+      "delta_acc": 0.06,
+      "delta_acc_ci95": [
+        0.014,
+        0.1
+      ],
+      "a_only_correct": 74,
+      "b_only_correct": 44,
+      "mcnemar_p": 0.0073
+    },
+    "p1b_gated_vs_p1a_cascade_leaf": {
+      "delta_acc": -0.008,
+      "delta_acc_ci95": [
+        -0.022,
+        0.004
+      ],
+      "a_only_correct": 4,
+      "b_only_correct": 8,
+      "mcnemar_p": 0.3877
+    },
+    "p3_flat25_vs_naive150_debt_type_paired": {
+      "delta_acc": 0.0299,
+      "delta_acc_ci95": [
+        -0.01,
+        0.0697
+      ],
+      "a_only_correct": 11,
+      "b_only_correct": 5,
+      "mcnemar_p": 0.2101
+    },
+    "p3_flat25_vs_naive150_leaf_paired": {
+      "delta_acc": 0.0199,
+      "delta_acc_ci95": [
+        -0.0001,
+        0.0448
+      ],
+      "a_only_correct": 5,
+      "b_only_correct": 1,
+      "mcnemar_p": 0.2188
+    },
+    "p3_flat25_vs_naive150_full3tuple_paired": {
+      "delta_acc": 0.0149,
+      "delta_acc_ci95": [
+        -0.005,
+        0.0398
+      ],
+      "a_only_correct": 4,
+      "b_only_correct": 1,
+      "mcnemar_p": 0.375
+    }
+  },
+  "cascade_diagnostics": {
+    "n_call1_parent_errors": 230,
+    "p1b_gated_rows": 283,
+    "p1b_gated_fraction": 0.566,
+    "p1b_rescued": 3,
+    "p1b_rescue_rate": 0.013,
+    "p2_joint_rescued": 3,
+    "p2_joint_rescue_rate": 0.013,
+    "p3_flat25_rescued": 68,
+    "p3_flat25_rescue_rate": 0.2957,
+    "p3_parent_marg_vs_leaf_parent_diff_count": 15
+  },
+  "counterfactual_fidelity": {
+    "argmax_agreement": 0.978,
+    "mean_jsd_bits": 0.0017,
+    "mean_total_variation": 0.0252,
+    "n_call1_parent_correct": 270,
+    "p1a_cond_acc": 0.7889,
+    "p2_cond_acc": 0.7963
+  },
+  "token_crossover": {
+    "c1_rubric_tokens_est": 340.2,
+    "tokens_per_word_est": 0.535,
+    "linear_fits": {
+      "p1a_cascade_top1": {
+        "slope": 2.281,
+        "intercept": 483.6
+      },
+      "p1b_cascade_top2_gated": {
+        "slope": 2.3316,
+        "intercept": 548.7
+      },
+      "p2_speculative_joint": {
+        "slope": 1.1434,
+        "intercept": 1028.3
+      },
+      "p3_factored_flat25": {
+        "slope": 1.1434,
+        "intercept": 849.3
+      },
+      "naive_150_flat": {
+        "slope": 1.1386,
+        "intercept": 4538.1
+      }
+    },
+    "crossover_t_in_p2_vs_p1a": 478.8,
+    "crossover_t_in_p3_vs_p1a": 321.5
+  },
+  "disagreement_examples": [
+    {
+      "bucket": "Accidental-tier failure: Naive-150 misses Debt Type while factored patterns nail all 3",
+      "complaint_id": 2851019,
+      "word_count": 65,
+      "true_debt_type": "Medical debt",
+      "true_issue": "Took or threatened to take negative or legal action",
+      "true_sub_issue": "Threatened or suggested your credit would be damaged",
+      "naive150_pred": "Credit card debt | Attempts to collect debt not owed \u2014 Debt is not yours",
+      "p1a_pred": "Medical debt | Attempts to collect debt not owed \u2014 Debt is not yours",
+      "p2_joint_pred": "Medical debt | Attempts to collect debt not owed \u2014 Debt is not yours",
+      "p3_flat25_pred": "Medical debt | Took or threatened to take negative or legal action \u2014 Threatened or suggested your credit would be damaged",
+      "p1a_tokens": 586,
+      "p3_tokens": 903,
+      "naive150_tokens": 4590,
+      "excerpt": "RECEIVABLES MANAGEMENT Damaged me credit reports and added an account doesn't belong to me on XX/XX/XXXX of 2017 for {$770.00}. I tried to get hold of them and they threat me they will damage my score more if I don't\u2026"
+    },
+    {
+      "bucket": "Call-1 error cascade rescued by 1-call Flat-25",
+      "complaint_id": 2848780,
+      "word_count": 24,
+      "true_debt_type": "Medical debt",
+      "true_issue": "Threatened to contact someone or share information improperly",
+      "true_sub_issue": "Contacted your employer",
+      "naive150_pred": "Credit card debt | Threatened to contact someone or share information improperly \u2014 Contacted your employer",
+      "p1a_pred": "Credit card debt | Communication tactics \u2014 You told them to stop contacting you, but they keep trying",
+      "p2_joint_pred": "Credit card debt | Communication tactics \u2014 You told them to stop contacting you, but they keep trying",
+      "p3_flat25_pred": "Credit card debt | Threatened to contact someone or share information improperly \u2014 Contacted your employer",
+      "p1a_tokens": 453,
+      "p3_tokens": 833,
+      "naive150_tokens": 4520,
+      "excerpt": "Repeated phone calls to my employer after he was asked not to call anymore. I have records of every phone call to the office."
+    },
+    {
+      "bucket": "Structured decomposition beats Flat-25",
+      "complaint_id": 2848899,
+      "word_count": 56,
+      "true_debt_type": "Credit card debt",
+      "true_issue": "Communication tactics",
+      "true_sub_issue": "Frequent or repeated calls",
+      "naive150_pred": "Credit card debt | Threatened to contact someone or share information improperly \u2014 Talked to a third-party about your debt",
+      "p1a_pred": "Credit card debt | Communication tactics \u2014 Frequent or repeated calls",
+      "p2_joint_pred": "Credit card debt | Communication tactics \u2014 Frequent or repeated calls",
+      "p3_flat25_pred": "Credit card debt | Threatened to contact someone or share information improperly \u2014 Talked to a third-party about your debt",
+      "p1a_tokens": 529,
+      "p3_tokens": 871,
+      "naive150_tokens": 4558,
+      "excerpt": "They are calling my relatives asking about my debt and requesting I call them back. They have no right to do this. Also, the company keeps calling and with different numbers over and over!!! Enough already ... I know I\u2026"
+    },
+    {
+      "bucket": "Long complaint: 1-call architecture wins on latency and narrows/beats token gap",
+      "complaint_id": 2867415,
+      "word_count": 1661,
+      "true_debt_type": "Credit card debt",
+      "true_issue": "False statements or representation",
+      "true_sub_issue": "Attempted to collect wrong amount",
+      "naive150_pred": "Auto debt | Attempts to collect debt not owed \u2014 Debt is not yours",
+      "p1a_pred": "Credit card debt | Attempts to collect debt not owed \u2014 Debt is not yours",
+      "p2_joint_pred": "Credit card debt | Attempts to collect debt not owed \u2014 Debt is not yours",
+      "p3_flat25_pred": "Credit card debt | False statements or representation \u2014 Attempted to collect wrong amount",
+      "p1a_tokens": 1170,
+      "p3_tokens": 1195,
+      "naive150_tokens": 0,
+      "excerpt": "On XX/XX/XXXX, I had contacted Sears to get a quote on their air duct cleaning service. I spoke to a representative and was given several prices based on the number of vents to be cleaned throughout the home. I had set\u2026"
+    }
+  ]
+}
